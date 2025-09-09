@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mom!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9aff, #ffb3ba); /* Soft pink gradient */
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .flower {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            user-select: none;
+            font-size: 2rem;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .heart {
+            color: #e91e63;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center text-center p-4 relative">
+    <!-- Floating decorations -->
+    <div id="flowers"></div>
+
+    <!-- Header -->
+    <header class="mb-8">
+        <h1 class="text-4xl md:text-6xl font-bold text-pink-600 heart">Happy Birthday, Mom!</h1>
+        <p class="text-lg md:text-xl text-gray-700 mt-2">Kado spesial dari anakmu untuk ibu yang sangat luar biasa</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="card w-full max-w-4xl p-6">
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+            <!-- Image Section -->
+            <div class="hero-section">
+                <img src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1757418256366-s842ub.jpg" alt="Warm and smiling portrait of an elderly mother with gray hair, wearing a floral dress, surrounded by colorful birthday decorations like balloons and confetti in a cozy living room setting with sunlight streaming through curtains" class="rounded-lg shadow-lg w-full h-auto" />
+                <p class="mt-2 text-sm text-gray-600">Gambar ibu tercinta dengan aura hangat dan penuh cinta, menunjukkan kebahagiaan dan kelembutan hati seorang ibu.</p>
+            </div>
+
+            <!-- Message Section -->
+            <div class="message-section">
+                <h2 class="text-2xl font-semibold text-pink-500 mb-4">Pesan dari Hati</h2>
+                <p class="text-gray-800 leading-relaxed mb-4">Mom, hari ini adalah hari istimewa untuk merayakan semua cinta, pengorbanan, dan kehangatan yang kau berikan kepada kami. Kau adalah cahaya dalam hidupku, selalu ada di sampingku dengan senyum dan dukungan. Semoga tahun ini penuh dengan kegembiraan, kesehatan, dan banyak momen indah. Aku mencintaimu lebih dari kata-kata bisa ungkapkan.</p>
+                <button id="playMusic" class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-full transition duration-300">Putar Musik Ulang Tahun</button>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="mt-8">
+            <h3 class="text-2xl font-semibold text-pink-500 mb-4">Kenangan Bersama Mom</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <img src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1757418264192-ty1k8x.jpg" alt="Group family photo with mother in the center, all smiling warmly at a park picnic with sunny skies and green grass in the background" class="rounded-lg shadow-md w-full h-full object-cover" />
+                <img src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1757419264916-belds7.jpg"" alt="Close-up image of mother laughing joyfully while cooking homemade cake in a vintage kitchen with warm light and fresh ingredients on the counter" class="rounded-lg shadow-md w-full h-full object-cover" />
+                <img src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1757419264916-belds7.jpg" alt="Mother hugging her child tightly under a flower arch in a garden full of blooming roses and butterflies on a bright spring day" class="rounded-lg shadow-md w-full h-full object-cover" />
+            </div>
+            <p class="mt-2 text-sm text-gray-600">Gambar-gambar ini menggambarkan kenangan indah bersama ibu, penuh dengan kegembiraan, kehangatan keluarga, dan cinta yang tak ternilai.</p>
+        </div>
+
+        <!-- Wishes Form -->
+        <div class="mt-8">
+            <h3 class="text-2xl font-semibold text-pink-500 mb-4">Kirim Ucapanmu</h3>
+            <form id="wishForm" class="space-y-4">
+                <input type="text" id="name" placeholder="Nama kamu" class="w-full p-3 border border-gray-300 rounded-lg" required>
+                <textarea id="wish" placeholder="Ucapanmu untuk Mom..." rows="4" class="w-full p-3 border border-gray-300 rounded-lg" required></textarea>
+                <button type="submit" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition duration-300">Kirim Ucapan</button>
+            </form>
+            <div id="wishes" class="mt-4 space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-gray-600">
+        <p>Dibuat dengan ❤ untuk Mom yang tercinta</p>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="birthdayMusic" src="" ></audio>
+
+    <script>
+        // Generate floating flowers
+        const flowersContainer = document.getElementById('flowers');
+        const flowerEmojis = ['🌸', '🌺', '🌻', '🌷', '💮'];
+        for (let i = 0; i < 10; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDelay = Math.random() * 5 + 's';
+            flowersContainer.appendChild(flower);
+        }
+
+        // Music Play Functionality
+        const playMusicBtn = document.getElementById('playMusic');
+        const music = document.getElementById('birthdayMusic');
+        playMusicBtn.addEventListener('click', () => {
+            music.src = 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav'; // Placeholder: Simple bell sound (replace with actual audio URL if needed)
+            music.play();
+            playMusicBtn.textContent = 'Musik Dimainkan!';
+        });
+
+        // Wish Form Submission
+        const wishForm = document.getElementById('wishForm');
+        const wishes = document.getElementById('wishes');
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const wish = document.getElementById('wish').value;
+            const wishDiv = document.createElement('div');
+            wishDiv.innerHTML = `<strong>${name} berkata:</strong> ${wish}`;
+            wishDiv.className = 'bg-pink-100 p-3 rounded-lg';
+            wishes.appendChild(wishDiv);
+            wishForm.reset();
+        });
+
+        // Add confetti effect on load
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '1000';
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confettiPieces = [];
+        for (let i = 0; i < 100; i++) {
+            confettiPieces.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vy: Math.random() * 3 + 1,
+                color: ['#ff69b4', '#87ceeb', '#ffff00'][Math.floor(Math.random() * 3)],
+                size: Math.random() * 5 + 5
+            });
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach(piece => {
+                ctx.fillStyle = piece.color;
+                ctx.fillRect(piece.x, piece.y, piece.size, piece.size);
+                piece.y += piece.vy;
+                if (piece.y > canvas.height) {
+                    piece.y = 0;
+                    piece.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+    </script>
+</body>
+</html>
+</content>
+</create_file>
